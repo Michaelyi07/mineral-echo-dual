@@ -1,0 +1,7 @@
+evidence/submit_*.py
+evidence/precheck_result*.json
+evidence/waiter_result*.json
+solution_text.txt
+*.precheck_bak_*.docx
+__pycache__/
+.pytest_cache/

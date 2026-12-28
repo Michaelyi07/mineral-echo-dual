@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矿脉回声 · 双层晶矿</title>
+<link rel="stylesheet" href="cave.css">
+<canvas id="cave" aria-hidden="true"></canvas>
+<main>
+<header><div class="brand"><svg width="51" height="51" viewBox="0 0 60 60"><g stroke="#ffdc92" stroke-width="2" fill="none"><path d="M30 3L44 22L30 53L16 22Z M16 22H44L30 18V3 M30 18V53 M12 22L3 25L13 44L30 53L47 44L57 25L48 22"/></g><path fill="#82fff3" d="M30 10L39 20L30 44L21 20Z"/><path d="M30 10V44L21 20Z" fill="#3793a7"/></svg><div>矿脉回声<small>MINERAL ECHO</small></div></div>
+<label><select id="level" aria-label="关卡"></select></label><button id="help">?　玩法</button></header>
+<div class="hud"><div class="aim"><b>击碎两层的所有晶核</b><span id="seed"></span></div><div>剩余步数<strong id="steps"></strong></div><div>得分<strong id="score"></strong></div><div>晶核耐久<strong id="hp"></strong></div></div>
+<div class="mines">
+<section><h2><i>A</i>浅层 <span>青辉矿带</span></h2><canvas id="a" tabindex="0" aria-label="浅层棋盘" role="application"></canvas></section>
+<section><h2><i>B</i>深层 <span>紫雾矿带</span></h2><canvas id="b" tabindex="0" aria-label="深层棋盘" role="application"></canvas></section>
+<canvas id="fx"></canvas></div>
+<div class="legend"><span>▣　晶核 × 耐久</span><span>IN 入口　→　同号 OUT 出口</span></div>
+<div role="status" id="say"></div>
+<div class="buttons"><button id="hint">✧　提示</button><button id="undo">↶　撤销</button><button id="reset">⟳　重开</button><button id="again">▷　回放本局</button><button id="demo">▶　关卡演示</button></div>
+<details><summary>操作记录与种子</summary><pre id="log"></pre></details>
+</main>
+<dialog id="rules"><h2>矿工手册</h2><p>同层点两枚不同宝石，横竖相邻或直线隔一格都能交换。必须形成至少三连。每格 10 分，交叉只算一次。晶核固定在金框格，清一次耐久减一。</p><p>消除 IN 格会同步清除另一层同号 OUT 格。每波结束自然落子，连锁不扣步。稳定后无解自动重排。先击碎全部晶核即胜，最后一步也算。</p><p>点棋盘或用 Tab 聚焦，方向键移动，空格或回车选取，Esc 取消。提示给出一手合法走法。回放会从头复现当前操作；演示会用关卡示例替换本局。</p><button id="close">继续探索</button></dialog>
+<script src="../inputs/levels.js"></script><script src="../inputs/replay.js"></script><script src="engine.js"></script><script src="paint.js"></script><script src="game.js"></script></html>
